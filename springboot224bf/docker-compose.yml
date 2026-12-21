@@ -1,0 +1,53 @@
+services:
+  mysql:
+    image: mysql:5.7
+    container_name: community-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: springboot224bf
+      MYSQL_USER: community_app
+      MYSQL_PASSWORD: community_dev_password
+      MYSQL_ROOT_PASSWORD: community_root_password
+      TZ: Asia/Shanghai
+    command: --character-set-server=utf8 --collation-server=utf8_general_ci
+    volumes:
+      - community_mysql_data:/var/lib/mysql
+      - ../db.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -pcommunity_root_password --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+    networks:
+      - community_network
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: community-management:local
+    container_name: community-app
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/springboot224bf?useUnicode=true&characterEncoding=utf-8&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=GMT%2B8&useSSL=false
+      SPRING_DATASOURCE_USERNAME: community_app
+      SPRING_DATASOURCE_PASSWORD: community_dev_password
+      APP_UPLOAD_DIR: /app/uploads
+      TZ: Asia/Shanghai
+    ports:
+      - "8080:8080"
+    volumes:
+      - community_uploads:/app/uploads
+    networks:
+      - community_network
+
+volumes:
+  community_mysql_data:
+  community_uploads:
+
+networks:
+  community_network:
+    name: community_network
