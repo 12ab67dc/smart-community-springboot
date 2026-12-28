@@ -1,0 +1,97 @@
+/* 智慧社区 - 现代青松绿主题覆盖样式 */
+:root {
+  --sc-primary: #0f766e;
+  --sc-primary-hover: #0d9488;
+  --sc-primary-soft: rgba(15, 118, 110, 0.1);
+  --sc-bg: #f8fafc;
+  --sc-surface: #ffffff;
+  --sc-border: #e2e8f0;
+  --sc-text: #0f172a;
+  --sc-text-muted: #64748b;
+  --sc-radius: 12px;
+  --sc-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+html, body {
+  background-color: var(--sc-bg) !important;
+  color: var(--sc-text);
+  font-family: "Inter", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 隐藏模板自带的冗余伪元素背景 */
+html::after {
+  display: none !important;
+}
+
+/* 通用卡片与列表项美化 */
+.list-item,
+.data-list .item,
+.recommend .box .list .item,
+.news .list .item {
+  background: var(--sc-surface) !important;
+  border: 1px solid var(--sc-border) !important;
+  border-radius: var(--sc-radius) !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+  overflow: hidden;
+}
+
+.list-item:hover,
+.data-list .item:hover,
+.recommend .box .list .item:hover,
+.news .list .item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sc-shadow) !important;
+  border-color: rgba(15, 118, 110, 0.35) !important;
+}
+
+/* 标题栏统一 */
+.title,
+.recommend .title,
+.news .title {
+  border-radius: var(--sc-radius) !important;
+  box-shadow: none !important;
+}
+
+/* 按钮统一 */
+.layui-btn,
+button[type="button"],
+button[type="submit"] {
+  border-radius: 8px !important;
+  transition: background-color 0.18s ease, transform 0.12s ease !important;
+}
+
+.layui-btn:not(.layui-btn-primary) {
+  background-color: var(--sc-primary) !important;
+}
+
+.layui-btn:not(.layui-btn-primary):hover {
+  background-color: var(--sc-primary-hover) !important;
+}
+
+/* 表单输入框 */
+.layui-input,
+.layui-textarea,
+.layui-select {
+  border-radius: 8px !important;
+  border-color: var(--sc-border) !important;
+}
+
+.layui-input:focus,
+.layui-textarea:focus {
+  border-color: var(--sc-primary) !important;
+  box-shadow: 0 0 0 3px var(--sc-primary-soft) !important;
+}
+
+/* 表格美化 */
+.layui-table {
+  border-radius: var(--sc-radius) !important;
+  overflow: hidden;
+  border-color: var(--sc-border) !important;
+}
+
+.layui-table thead tr {
+  background-color: #f1f5f9 !important;
+  color: var(--sc-text) !important;
+}
